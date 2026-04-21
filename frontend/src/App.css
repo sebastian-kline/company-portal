@@ -1,0 +1,366 @@
+/* =========================
+   Base layout / page shell
+   ========================= */
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: #0f172a;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.app-container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.app-title {
+    margin: 0;
+    font-size: 2.2rem;
+    line-height: 1.1;
+}
+
+.app-subtitle {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* main white card sections */
+.panel {
+    background: #ffffff;
+    border: 1px solid #dbe3ea;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+/* =========================
+   Shared section styling
+   ========================= */
+
+/* keeps each dashboard stacked nicely */
+.login-section,
+.dashboard-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.section-title {
+    margin: 0;
+    font-size: 1.65rem;
+    color: #0f172a;
+}
+
+.section-description {
+    margin: -4px 0 0;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* little sub headers inside sections */
+.subsection-title {
+    margin: 22px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+h3 {
+    margin: 0 0 4px;
+    font-size: 1.8rem;
+}
+
+h4 {
+    margin: 0;
+}
+
+/* =========================
+   Welcome / user info block
+   ========================= */
+
+/* top logged-in section */
+.user-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.welcome-text {
+    margin: 0;
+    font-size: 1.9rem;
+    line-height: 1.2;
+}
+
+.user-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: #334155;
+    font-size: 0.98rem;
+}
+
+/* =========================
+   Forms / inputs / selects
+   ========================= */
+
+/* keeps forms from stretching a mile across the page */
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 540px;
+}
+
+.text-input,
+.role-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* just makes inputs feel less default-browser */
+.text-input:focus,
+.role-select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.role-select {
+    min-width: 150px;
+}
+
+/* =========================
+   Buttons
+   ========================= */
+
+button {
+    width: fit-content;
+    height: fit-content;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.15s ease, transform 0.05s ease;
+}
+
+button:not(:disabled):active {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+/* full width buttons inside forms only */
+.form-stack button {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 0.98rem;
+}
+
+/* main blue action buttons */
+.primary-button {
+    background: #2563eb;
+    color: white;
+    letter-spacing: 0.2px;
+}
+
+.primary-button:not(:disabled):hover {
+    background: #1d4ed8;
+}
+
+/* logout / lighter action */
+.secondary-button {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 10px 14px;
+}
+
+.secondary-button:hover {
+    background: #cbd5e1;
+}
+
+/* destructive action */
+.danger-button {
+    background: #dc2626;
+    color: white;
+    padding: 10px 14px;
+}
+
+.danger-button:hover {
+    background: #b91c1c;
+}
+
+/* normal action buttons in rows */
+.action-row .primary-button {
+    padding: 10px 14px;
+    font-size: 0.92rem;
+}
+
+/* =========================
+   Feedback messages
+   ========================= */
+
+/* success / error bars */
+.message {
+    margin: 12px 0 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.success-message {
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+}
+
+.error-message {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+/* =========================
+   Records / cards / lists
+   ========================= */
+
+/* stack of cards */
+.record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* each PTO/user card */
+.record-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px 16px;
+    background: #ffffff;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.record-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+/* tightens text inside cards */
+.record-card p {
+    margin: 2px 0;
+    line-height: 1.35;
+}
+
+/* basic 2-column info layout inside cards */
+.record-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+    align-items: start;
+}
+
+/* row for approve / deny / update / delete */
+.action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+}
+
+/* status pill */
+/* base badge style (shared) */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* pending = blue */
+.status-pending {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* approved = green */
+.status-approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* denied = red */
+.status-denied {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* empty list text */
+.empty-state {
+    margin: 0;
+    color: #64748b;
+}
+
+/* little spacing under create-user form block */
+.admin-form-block {
+    margin-bottom: 6px;
+}
+
+/* =========================
+   Mobile cleanup
+   ========================= */
+
+@media (max-width: 700px) {
+    .app-container {
+        padding: 20px 14px 32px;
+    }
+
+    .app-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .record-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .action-row button,
+    .action-row select {
+        width: 100%;
+    }
+
+    .user-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
